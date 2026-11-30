@@ -44,3 +44,11 @@ test('reset clears filters', { tag: '@regression' }, async ({ assetsPage }) => {
   await assetsPage.reset.click();
   await expect(assetsPage.count).toHaveText('48 assets');
 });
+
+
+test('low fuel filter shows only assets under 25% fuel', { tag: '@regression' }, async ({ assetsPage }) => {
+  await assetsPage.lowFuelOnly.check();
+  await expect(assetsPage.count).toHaveText('8 assets');
+  const fuel = await assetsPage.rows.locator('td:nth-child(8)').allTextContents();
+  for (const value of fuel) expect(Number(value)).toBeLessThan(25);
+});
