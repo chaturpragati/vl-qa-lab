@@ -67,7 +67,7 @@
     const low = document.getElementById("low-fuel").checked;
     return D.assets.filter(function (a) {
       return (!q || (a.id + a.serial + a.model).toLowerCase().indexOf(q) >= 0) &&
-        (!st || a.status === st) && (!ty || a.type === ty) && (!low || a.fuel < 25);
+        (!st || a.status === st) && (!ty || a.type === ty) && (!low || a.fuel < 20);
     }).sort(function (a, b) {
       return (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir;
     });
